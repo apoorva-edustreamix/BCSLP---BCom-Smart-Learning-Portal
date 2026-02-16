@@ -1,0 +1,243 @@
+/* RESET & BASICS */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background-color: #141414; /* Netflix Dark Background */
+    color: white;
+    overflow: hidden; /* Prevent double scrollbars */
+}
+
+/* NAVBAR (Top Black Bar) */
+.navbar {
+    background-color: #000;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+.logo {
+    color: #e50914; /* Netflix Red */
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links button {
+    background: transparent;
+    color: #e5e5e5;
+    border: none;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.nav-links button:hover {
+    color: white;
+}
+
+.nav-links button.active {
+    color: white;
+    font-weight: bold;
+    border-bottom: 2px solid #e50914; /* Red Underline */
+}
+
+/* MAIN LAYOUT */
+.container {
+    display: flex;
+    height: calc(100vh - 60px); /* Full height minus navbar */
+}
+
+/* SIDEBAR (Subjects) */
+.sidebar {
+    width: 250px;
+    background-color: #1f1f1f;
+    padding: 20px;
+    overflow-y: auto;
+    border-right: 1px solid #333;
+    flex-shrink: 0;
+}
+
+.sidebar h3 {
+    color: #666;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.sidebar button {
+    display: block;
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 5px;
+    background: transparent;
+    border: none;
+    color: #b3b3b3;
+    text-align: left;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    transition: background 0.2s, color 0.2s;
+}
+
+.sidebar button:hover {
+    background-color: #333;
+    color: white;
+}
+
+/* CONTENT AREA (Videos) */
+.content-area {
+    flex-grow: 1;
+    padding: 30px;
+    overflow-y: auto;
+    background: linear-gradient(to bottom, #141414, #000);
+}
+
+.content-area h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 10px;
+}
+
+.unit-section {
+    margin-bottom: 50px;
+}
+
+.unit-section h3 {
+    font-size: 1.2rem;
+    color: #e5e5e5;
+    margin-bottom: 15px;
+    padding-left: 10px;
+    border-left: 4px solid #e50914; /* Red accent bar */
+}
+
+/* VIDEO GRID (Responsive!) */
+.video-grid {
+    display: grid;
+    /* This makes it responsive: fit as many columns as possible */
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); 
+    gap: 20px;
+}
+
+/* VIDEO CARDS */
+.video-card {
+    background-color: #181818;
+    border-radius: 4px;
+    overflow: hidden;
+    text-decoration: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.video-card:hover {
+    transform: scale(1.05); /* Pop out effect */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.8);
+    z-index: 10;
+}
+
+.video-card img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    opacity: 0.8;
+    transition: opacity 0.3s;
+}
+
+.video-card:hover img {
+    opacity: 1;
+}
+
+.card-info {
+    padding: 10px;
+    color: #fff;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.card-info i {
+    color: #e50914; /* Red Icon */
+}
+
+/* --- MOBILE RESPONSIVENESS (Phone View) --- */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 0 15px;
+        flex-direction: column;
+        height: auto;
+        padding-bottom: 10px;
+    }
+
+    .logo {
+        margin-bottom: 10px;
+        margin-top: 10px;
+    }
+
+    .nav-links {
+        width: 100%;
+        justify-content: space-between;
+        overflow-x: auto; /* Scroll horizontally if needed */
+    }
+
+    .container {
+        flex-direction: column; /* Stack sidebar on top of content */
+        height: auto;
+    }
+
+    .sidebar {
+        width: 100%; /* Full width */
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid #333;
+        display: flex;
+        overflow-x: auto; /* Scroll sideways */
+        white-space: nowrap;
+        padding: 10px;
+    }
+
+    .sidebar h3 {
+        display: none; /* Hide 'Subjects' title on mobile to save space */
+    }
+
+    .sidebar button {
+        width: auto;
+        display: inline-block;
+        margin-right: 10px;
+        margin-bottom: 0;
+        background: #333;
+        color: white;
+        padding: 8px 15px;
+        border-radius: 20px; /* Pill shape buttons */
+    }
+
+    .content-area {
+        padding: 15px;
+    }
+
+    .video-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); /* Smaller cards for phone */
+        gap: 10px;
+    }
+    
+    .video-card:hover {
+        transform: none; /* Disable pop-out on phone (it's annoying on touch) */
+    }
+}
